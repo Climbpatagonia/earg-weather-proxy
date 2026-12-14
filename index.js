@@ -9,7 +9,7 @@ app.use(cors());
 
 // Configuración de puertos y URLs
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
-const SOURCE_URL = 'http://201.251.63.225:88/meteo/'; 
+const SOURCE_URL = 'http://201.251.63.225:88/meteo/';
 const WG_UID = process.env.WG_UID;
 const WG_PASSWORD = process.env.WG_PASSWORD;
 
@@ -34,9 +34,9 @@ function kmhToKnots(value) {
 function parseWeatherData(html) {
   let stationTime = extractValue(html, 'lastupdate');
   if (!stationTime) {
-    stationTime = new Date().toLocaleTimeString('es-AR', { 
-        timeZone: 'America/Argentina/Buenos_Aires', 
-        hour: '2-digit', minute: '2-digit', hour12: false 
+    stationTime = new Date().toLocaleTimeString('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        hour: '2-digit', minute: '2-digit', hour12: false
     }) + " hs";
   }
 
@@ -54,6 +54,10 @@ function parseWeatherData(html) {
 }
 
 // --- ENDPOINTS ---
+
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
 
 // 1. Endpoint específico para el Reloj Garmin (Monkey C)
 app.get('/weather-view', async (req, res) => {
@@ -105,9 +109,9 @@ app.get('/', async (req, res) => {
           body { font-family: sans-serif; background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; padding: 2rem 1rem; }
           .card { background: #1e293b; padding: 2rem; border-radius: 1.2rem; width: 100%; max-width: 400px; border: 1px solid #334155; }
           h1 { color: #7dd3fc; font-size: 1.3rem; margin: 0; text-align: center; }
-          .subtitle { 
-            font-size: 0.85rem; color: #94a3b8; text-align: center; 
-            margin-bottom: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid #334155; 
+          .subtitle {
+            font-size: 0.85rem; color: #94a3b8; text-align: center;
+            margin-bottom: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid #334155;
           }
           table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
           td { padding: 10px 8px; border-bottom: 1px solid #334155; }
@@ -134,7 +138,7 @@ app.get('/', async (req, res) => {
 
         <script>
           // Intervalo de tiempo deseado: 15 minutos (15 * 60 * 1000 ms)
-          const INTERVALO_REFRESCO = 15 * 60 * 1000; 
+          const INTERVALO_REFRESCO = 15 * 60 * 1000;
 
           // 1. Si la pestaña se queda abierta de fondo (ej. en la PC), hace un F5 automático cada 15 min
           setInterval(() => {
@@ -157,7 +161,7 @@ app.get('/', async (req, res) => {
               .catch(e => console.error("Fallo en keep-alive", e));
           }
           // Se ejecuta cada 5 minutos
-          setInterval(keepAlive, 5 * 60 * 1000); 
+          setInterval(keepAlive, 5 * 60 * 1000);
         </script>
       </body>
       </html>
