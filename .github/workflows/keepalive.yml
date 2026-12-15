@@ -11,4 +11,4 @@ jobs:
     steps:
       - name: Ping health endpoint
         run: |
-          curl --fail --show-error --silent --max-time 20 "${{ secrets.APP_URL }}/healthz"
+          curl --fail --show-error --silent --max-time 20 "https://earg-weather-proxy.onrender.com/healthz"
